@@ -11,13 +11,23 @@ Tampilannya mengikuti website [Kanwil Ditjenpas Maluku Utara](https://pemasyarak
 - URL berita **sama dengan website lama** (`/berita/{slug}`), jadi tautan lama tetap berfungsi
 - Menu Informasi Publik / Tentang Kami / Layanan dibuat otomatis dari **Halaman & Dokumen** (DIPA, LKJIP, Renstra, Struktur Organisasi, dst., dengan lampiran PDF yang bisa dibaca langsung)
 - Pendaftaran kunjungan online, pengaduan masyarakat dengan **nomor tiket** dan cek status
-- Menu Unit Kerja (Rutan/Lapas/LPP/LPKA/Bapas se-Maluku Utara), bisa diubah di `config/lapas.php`
+- **Struktur Organisasi** (`/struktur-organisasi`): bagan pejabat (nama, jabatan, NIP, foto) yang dikelola dari dashboard
 
 **Dashboard admin** (`/login`)
 - Statistik, grafik publikasi 12 bulan, berita terpopuler, pengaduan & kunjungan terbaru
-- Berita (editor teks kaya + unggah gambar), kategori, slider, galeri (unggah banyak sekaligus), video, halaman & dokumen
+- Berita (editor teks kaya + unggah gambar), kategori, slider, galeri (unggah banyak sekaligus), video, halaman & dokumen, struktur organisasi
 - Pengaduan (status + tanggapan yang dapat dilihat pelapor), kunjungan (status, chat WhatsApp, cetak surat izin PDF)
-- Pengguna dengan 3 peran: **Administrator**, **Editor Konten (Humas)**, **Petugas Layanan**
+- Pengguna dengan 6 peran yang terpisah: **Administrator** (semua), **Humas**, **Pelayanan**, **Keuangan**, **BMN**, **Kepegawaian**
+
+**Modul internal** (hanya untuk staf yang login, sesuai perannya)
+- **Keuangan → Koperasi**: buku kas (masuk/keluar, bukti, laporan cetak & CSV), anggota, simpanan pokok/wajib/sukarela,
+  pinjaman (bunga flat, jadwal angsuran, status lunas otomatis), warung (barang & stok, belanja, kasir, nota, laba kotor).
+  Simpanan, pinjaman, angsuran, belanja, dan penjualan **otomatis tercatat di buku kas**.
+- **BMN**: daftar aset (kode barang, NUP, nilai, kondisi, lokasi, penanggung jawab), foto & dokumen PDF per aset,
+  **QR Code** per aset + cetak label; hasil scan hanya bisa dibuka staf yang sudah login. Ekspor CSV.
+- **Kepegawaian**: data pegawai (NIP, pangkat/golongan, TMT, jabatan, bagian), foto, dokumen (SK, ijazah, SKP, dll.),
+  pengingat kenaikan pangkat & pensiun di dashboard, ekspor CSV.
+- File modul internal disimpan di `storage/app/private` (tidak bisa diakses langsung dari internet).
 - Pengaturan website (identitas, kontak, media sosial, peta, teks beranda)
 - **Migrasi Berita**: impor berita dari website lama langsung dari dashboard
 
@@ -109,9 +119,11 @@ Workflow `tests.yml` menjalankan tes otomatis di setiap push/PR.
 | `app/Console/Commands/ImportBerita.php` | Perintah `php artisan berita:import` |
 | `app/Http/Controllers/Admin/` | Semua controller dashboard |
 | `app/Support/HtmlSanitizer.php` | Pembersih HTML isi berita |
+| `app/Http/Controllers/Admin/{Koperasi,Bmn,Kepegawaian}` | Modul internal |
+| `app/Support/PrivateFile.php` | Penyimpanan file privat (dokumen pegawai, aset, bukti kas) |
 | `resources/views/layouts/` | Header, menu, footer website |
 | `public/assets/css/style.css` | Gaya tampilan website (warna `#07213D` & emas `#EEBF63`) |
-| `config/lapas.php` | Daftar menu Unit Kerja & tautan Kementerian |
+| `config/lapas.php` | Tautan Kementerian di menu Tentang Kami |
 
 ## Tes
 ```bash

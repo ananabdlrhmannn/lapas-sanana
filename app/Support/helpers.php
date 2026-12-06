@@ -39,3 +39,32 @@ if (! function_exists('tanggal_id')) {
         return \Illuminate\Support\Carbon::parse($date)->locale('id')->translatedFormat($format);
     }
 }
+
+if (! function_exists('rupiah')) {
+    function rupiah($amount, bool $prefix = true): string
+    {
+        return ($prefix ? 'Rp ' : '').number_format((int) $amount, 0, ',', '.');
+    }
+}
+
+if (! function_exists('parse_money')) {
+    /** "Rp 1.500.000" -> 1500000 */
+    function parse_money($value): int
+    {
+        return (int) preg_replace('/\D/', '', (string) $value);
+    }
+}
+
+if (! function_exists('csv_safe')) {
+    /** Cegah "CSV injection": sel yang diawali = + - @ tidak dijalankan sebagai rumus oleh Excel. */
+    function csv_safe(array $row): array
+    {
+        return array_map(function ($v) {
+            if (is_string($v) && $v !== '' && in_array($v[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+                return "'".$v;
+            }
+
+            return $v;
+        }, $row);
+    }
+}

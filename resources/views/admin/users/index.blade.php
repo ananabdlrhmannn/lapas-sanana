@@ -23,6 +23,6 @@
   </tbody>
 </table></div></div>
 <div class="card mt-4"><div class="card-body small text-muted">
-  <strong>Peran:</strong> Administrator — semua menu · Editor Konten (Humas) — berita, slider, galeri, video, halaman · Petugas Layanan — pengaduan & kunjungan.
+  <strong>Peran:</strong> Administrator — semua menu · Humas — berita, slider, galeri, video, halaman, struktur organisasi · Pelayanan — pengaduan & kunjungan · Keuangan — koperasi (kas, anggota, simpanan, pinjaman, warung) · BMN — aset, foto & PDF, QR Code · Kepegawaian — data & dokumen pegawai. Setiap bagian hanya melihat menunya sendiri.
 </div></div>
 @endsection

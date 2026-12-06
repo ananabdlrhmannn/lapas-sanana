@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
         $pages = [
             'layanan' => ['Maklumat Pelayanan', 'Standar Pelayanan'],
             'informasi-publik' => ['Survey Kepuasan Pelayanan', 'DIPA', 'LKJIP', 'Rencana Strategis', 'Perjanjian Kinerja', 'Rencana Aksi atas Perjanjian Kinerja'],
-            'tentang-kami' => ['Sejarah Lapas Sanana', 'Visi dan Misi', 'Struktur Organisasi'],
+            'tentang-kami' => ['Sejarah Lapas Sanana', 'Visi dan Misi'],
         ];
         foreach ($pages as $group => $titles) {
             foreach ($titles as $i => $title) {

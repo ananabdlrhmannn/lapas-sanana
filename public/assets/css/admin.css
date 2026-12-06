@@ -41,3 +41,9 @@ body { font-family: "Titillium Web", system-ui, sans-serif; background: #f3f5f9;
   .sidebar-toggle { display: inline-block; }
   .sidebar-open::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1035; }
 }
+
+@media print {
+  .admin-sidebar, .admin-topbar, .admin-main > footer, .page-heading .btn, .page-heading a.btn, form[data-confirm], .alert { display: none !important; }
+  .admin-main { margin-left: 0; } .admin-content { padding: 0; } body { background: #fff; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+}

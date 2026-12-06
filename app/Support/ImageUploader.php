@@ -17,8 +17,10 @@ class ImageUploader
     public static function store(UploadedFile $file, string $folder, int $maxWidth = 1600): string
     {
         $folder = trim($folder, '/').'/'.now()->format('Y/m');
-        $ext = strtolower($file->guessExtension() ?: $file->getClientOriginalExtension() ?: 'jpg');
+        // Ekstensi dari isi file (bukan nama file) dan hanya format gambar yang diizinkan.
+        $ext = strtolower((string) $file->guessExtension());
         $ext = $ext === 'jpeg' ? 'jpg' : $ext;
+        abort_unless(in_array($ext, ['jpg', 'png', 'webp', 'gif'], true), 422, 'Format gambar tidak diizinkan.');
         $name = $folder.'/'.Str::uuid().'.'.$ext;
 
         try {

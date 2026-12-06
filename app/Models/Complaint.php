@@ -16,7 +16,7 @@ class Complaint extends Model
     protected static function booted(): void
     {
         static::creating(function (Complaint $c) {
-            $c->ticket = $c->ticket ?: 'ADU-'.now()->format('ymd').'-'.Str::upper(Str::random(4));
+            $c->ticket = $c->ticket ?: 'ADU-'.now()->format('ymd').'-'.Str::upper(Str::random(8));
         });
     }
 }

@@ -12,8 +12,11 @@ class User extends Authenticatable
 
     public const ROLES = [
         'admin' => 'Administrator',
-        'editor' => 'Editor Konten (Humas)',
-        'layanan' => 'Petugas Layanan',
+        'editor' => 'Humas (Konten Website)',
+        'layanan' => 'Pelayanan (Pengaduan & Kunjungan)',
+        'keuangan' => 'Keuangan (Koperasi)',
+        'bmn' => 'BMN (Barang Milik Negara)',
+        'kepegawaian' => 'Kepegawaian',
     ];
 
     protected $fillable = ['name', 'email', 'role', 'is_active', 'password', 'last_login_at'];

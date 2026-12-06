@@ -34,7 +34,7 @@ class SiteTest extends TestCase
         $this->get('/berita?q=Uji')->assertOk()->assertSee('Berita Uji');
         $this->get('/berita/berita-uji')->assertOk()->assertSee('Isi');
         $this->get('/berita/draf-rahasia')->assertNotFound();
-        foreach (['/galeri', '/kontak', '/pengaduan', '/pengaduan/status', '/kunjungan', '/halaman/dipa', '/login'] as $url) {
+        foreach (['/galeri', '/kontak', '/struktur-organisasi', '/pengaduan', '/pengaduan/status', '/kunjungan', '/halaman/dipa', '/login'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->assertSame(1, $news->fresh()->views);
@@ -57,7 +57,7 @@ class SiteTest extends TestCase
         $user = User::factory()->create(['role' => 'admin', 'password' => 'Rahasia123']);
         $this->post('/login', ['email' => $user->email, 'password' => 'salah'])->assertSessionHasErrors('email');
         $this->post('/login', ['email' => $user->email, 'password' => 'Rahasia123'])->assertRedirect(route('admin.dashboard'));
-        foreach (['admin.dashboard', 'admin.news.index', 'admin.news.create', 'admin.categories.index', 'admin.sliders.index', 'admin.sliders.create', 'admin.galleries.index', 'admin.videos.index', 'admin.pages.index', 'admin.pages.create', 'admin.complaints.index', 'admin.visits.index', 'admin.users.index', 'admin.users.create', 'admin.settings', 'admin.import', 'admin.profile'] as $r) {
+        foreach (['admin.dashboard', 'admin.news.index', 'admin.news.create', 'admin.categories.index', 'admin.sliders.index', 'admin.sliders.create', 'admin.galleries.index', 'admin.videos.index', 'admin.pages.index', 'admin.pages.create', 'admin.officials.index', 'admin.officials.create', 'admin.complaints.index', 'admin.visits.index', 'admin.users.index', 'admin.users.create', 'admin.settings', 'admin.import', 'admin.profile'] as $r) {
             $this->get(route($r))->assertOk();
         }
     }
@@ -90,6 +90,30 @@ class SiteTest extends TestCase
         $this->assertSame('Pramuka', $n->category->name);
         Storage::disk('public')->assertExists($n->thumbnail);
         $this->assertStringNotContainsString('javascript:', $n->safe_content);
+    }
+
+    public function test_officials_crud_and_public_chart(): void
+    {
+        $editor = User::factory()->create(['role' => 'editor']);
+        $this->actingAs($editor)->post(route('admin.officials.store'), [
+            'name' => 'Ahmad Fulan, S.H.', 'position' => 'Kepala Lembaga Pemasyarakatan',
+            'nip' => '19780101 200501 1 001', 'level' => 1, 'is_active' => 1,
+        ])->assertRedirect(route('admin.officials.index'))->assertSessionHasNoErrors();
+
+        $o = \App\Models\Official::first();
+        $this->assertSame('197801012005011001', $o->nip);
+        $this->get('/struktur-organisasi')->assertOk()->assertSee('Ahmad Fulan, S.H.')->assertSee('19780101 200501 1 001');
+        $this->get('/')->assertSee('Struktur Organisasi')->assertDontSee('Unit Kerja');
+
+        $this->actingAs($editor)->post(route('admin.officials.store'), ['name' => 'B', 'position' => 'X', 'nip' => '123', 'level' => 2])
+            ->assertSessionHasErrors('nip');
+
+        $this->actingAs($editor)->put(route('admin.officials.update', $o), ['name' => 'Ahmad Fulan, S.H., M.H.', 'position' => 'Kepala Lembaga Pemasyarakatan', 'nip' => '197801012005011001', 'level' => 1])
+            ->assertSessionHasNoErrors();
+        $this->get('/struktur-organisasi')->assertDontSee('M.H.'); // disembunyikan (is_active tidak dicentang)
+
+        $this->actingAs($editor)->delete(route('admin.officials.destroy', $o))->assertRedirect();
+        $this->assertDatabaseCount('officials', 0);
     }
 
     public function test_sanitizer(): void

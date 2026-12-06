@@ -67,7 +67,8 @@ class PageController extends Controller
     private function storeAttachment(Request $request): string
     {
         $file = $request->file('attachment');
-        $name = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)).'-'.Str::random(6).'.'.strtolower($file->getClientOriginalExtension());
+        $ext = \App\Support\PrivateFile::safeExtension($file); // dari isi file, bukan nama file
+        $name = (Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'dokumen').'-'.Str::random(6).'.'.$ext;
 
         return $file->storeAs('dokumen/'.now()->format('Y'), $name, 'public');
     }

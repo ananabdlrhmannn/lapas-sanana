@@ -87,10 +87,10 @@ class SliderController extends Controller
         $data = $request->validate([
             'title' => 'required|string|max:200',
             'caption' => 'nullable|string|max:400',
-            'link' => 'nullable|string|max:255',
+            'link' => ['nullable', 'string', 'max:255', 'regex:#^(/(?!/)|https?://)#i'],
             'sort_order' => 'nullable|integer|min:0',
             'image' => ($creating ? 'required' : 'nullable').'|image|mimes:jpg,jpeg,png,webp|max:6144',
-        ], [], ['title' => 'judul', 'image' => 'gambar']);
+        ], ['link.regex' => 'Tautan harus diawali / atau http(s)://'], ['title' => 'judul', 'image' => 'gambar']);
         unset($data['image']);
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = $data['sort_order'] ?? 0;

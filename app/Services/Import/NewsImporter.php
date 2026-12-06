@@ -312,6 +312,14 @@ class NewsImporter
 
         $relative = ltrim($value, '/');
         $relative = preg_replace('#^(public/)?(storage/)?(app/public/)?#', '', $relative);
+
+        // Keamanan: hanya path gambar biasa yang boleh ditulis ke folder publik.
+        if (str_contains($relative, '..') || ! preg_match('/\.(jpe?g|png|gif|webp)$/i', $relative)) {
+            $this->report['images_missing']++;
+            $this->report['missing_files'][] = $original.' (bukan file gambar, dilewati)';
+
+            return null;
+        }
         if (! str_contains($relative, '/')) {
             $relative = $defaultFolder.'/'.$relative;
         }

@@ -5,6 +5,11 @@
 
     RewriteEngine On
 
+    # Keamanan: folder unggahan (storage/) tidak boleh menjalankan skrip atau menyajikan HTML/SVG/JS
+    RewriteRule ^storage/.*\.(php\d?|phtml|phar|pl|py|cgi|sh|shtml|html?|svg|js)$ - [F,NC,L]
+    # Blokir akses file tersembunyi (.env, .git, dll.) bila struktur folder hosting tidak standar
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

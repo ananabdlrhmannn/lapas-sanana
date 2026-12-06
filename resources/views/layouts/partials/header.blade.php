@@ -30,23 +30,7 @@
           </ul>
         </li>
 
-        <li class="dropdown"><a href="#"><span>Unit Kerja</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-          <ul>
-            @foreach (config('lapas.unit_kerja') as $group => $units)
-              @if (count($units) === 1 && $group === 'Kanwil')
-                <li><a href="{{ $units[0][1] }}" target="_blank" rel="noopener noreferrer">{{ $units[0][0] }}</a></li>
-              @else
-                <li class="dropdown"><a href="#"><span>{{ $group }}</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                  <ul>
-                    @foreach ($units as [$name, $url])
-                      <li><a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $name }}</a></li>
-                    @endforeach
-                  </ul>
-                </li>
-              @endif
-            @endforeach
-          </ul>
-        </li>
+        <li><a href="{{ route('structure') }}" class="{{ request()->routeIs('structure') ? 'active' : '' }}">Struktur Organisasi</a></li>
 
         @if ($navPages->has('informasi-publik'))
           <li class="dropdown"><a href="#" class="{{ request()->is('halaman/*') ? '' : '' }}"><span>Informasi Publik</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
